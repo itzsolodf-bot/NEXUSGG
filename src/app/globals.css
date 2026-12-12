@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #0d0e11;
+  --color-surface: #16181d;
+  --color-line: #242730;
+  --color-pill: #22252c;
+  --color-lime: #b8f83b;
+  --color-cyan: #38bdf8;
+  --color-gold: #facc15;
+  --color-storm: #a855f7;
+  --color-coral: #fb7185;
+  --color-mute: #8b90a0;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
+  --font-hud: "Rajdhani", ui-sans-serif, system-ui, sans-serif;
+}
+
+html, body { background: var(--color-canvas); color: #e7e9ee; }
+body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+* { scrollbar-width: thin; scrollbar-color: #2b2f39 transparent; }
+
+.hud-title { font-family: var(--font-hud); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 700; }
+.card { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 1rem; padding: 1rem; }
+@media (min-width: 1024px) { .card { padding: 1.5rem; } }
+.glow-lime { box-shadow: 0 0 0 1px #b8f83b55, 0 0 24px -6px #b8f83b88; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.prose-coach strong { color: #fff; }
+.prose-coach ul { list-style: disc; padding-left: 1.1rem; margin: 0.35rem 0; }
+.prose-coach li { margin: 0.15rem 0; }
+.prose-coach p { margin: 0.35rem 0; }
+.prose-coach em { color: #8b90a0; }
+input, select, textarea { font-size: 16px; } /* prevent iOS zoom */
+@keyframes pulse-dot { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+.pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+/* Grid children may shrink below their content (prevents horizontal overflow from scrolling pill rows). */
+.grid > * { min-width: 0; }
