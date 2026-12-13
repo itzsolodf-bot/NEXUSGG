@@ -59,7 +59,7 @@ Import the repo and set the variables from `.env.example`:
 - **ElevenLabs:** `ELEVENLABS_API_KEY`, plus the optional `ELEVENLABS_VOICE_*` voice IDs
 - **Stats:** `FORTNITE_API_KEY` (fortnite-api.com), `FORTNITE_TRACKER_API_KEY`
 - **Stripe:** `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET`
-- `CRON_SECRET`: Vercel Cron sends this as a Bearer token to `/api/coach/synthesize` every 6 hours (see `vercel.json`)
+- `CRON_SECRET`: Vercel Cron sends this as a Bearer token to `/api/coach/synthesize` once a day at 06:17 UTC (see `vercel.json`; Vercel Hobby allows daily crons only)
 - `ANON_DAILY_AI_LIMIT`: Claude calls allowed per IP per day for signed-out users (default 20). After that, signed-out users get the simulation engine.
 
 ## Cost guards
